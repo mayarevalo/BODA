@@ -456,7 +456,7 @@ body {
   </div>
 </div>
 
-<audio id="bgMusic" loop preload="auto">
+<audio id="bgMusic" loop preload="metadata" playsinline>
   <source src="musica.mp3" type="audio/mpeg">
 </audio>
 
@@ -624,9 +624,22 @@ body {
   var floatPlayer = document.getElementById('audioFloat');
   var audioToggle = document.getElementById('audioToggle');
   var audioWaves = document.getElementById('audioWaves');
+  var audioInfo = floatPlayer ? floatPlayer.querySelector('.audio-info') : null;
   var feedback = document.getElementById('formFeedback');
 
   audio.volume = 0.7;
+
+  function setPlayerState(playing, message) {
+    if (!floatPlayer) return;
+    floatPlayer.style.display = 'flex';
+    audioToggle.textContent = playing ? '⏸' : '▶';
+    audioWaves.style.opacity = playing ? '1' : '0.3';
+    if (audioInfo && message) audioInfo.textContent = message;
+  }
+
+  audio.addEventListener('error', function() {
+    setPlayerState(false, 'Audio no encontrado (musica.mp3)');
+  });
 
   // Fallback elegante SVG si Imagenpagina.jpeg todavía no está en la misma carpeta
   var imgPagina = document.getElementById('imgPagina');
@@ -683,17 +696,18 @@ body {
     playEnvelopeSound();
     gate.classList.add('opening');
 
-    setTimeout(function() {
-      audio.play().then(function() {
-        floatPlayer.style.display = 'flex';
-        audioToggle.textContent = '⏸';
-        audioWaves.style.opacity = '1';
+    // Disparo directo en el clic para respetar políticas de audio en móviles
+    audio.load();
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(function() {
+        setPlayerState(true, 'Es Tan Grande Este Amor');
       }).catch(function() {
-        floatPlayer.style.display = 'flex';
-        audioToggle.textContent = '▶';
-        audioWaves.style.opacity = '0.3';
+        setPlayerState(false, 'Tocá ▶ para escuchar');
       });
-    }, 350);
+    } else {
+      setPlayerState(true, 'Es Tan Grande Este Amor');
+    }
 
     setTimeout(function() {
       gate.classList.add('is-open');
@@ -706,16 +720,15 @@ body {
 
   audioToggle.addEventListener('click', function() {
     if (audio.paused) {
+      audio.load();
       audio.play().then(function() {
-        audioToggle.textContent = '⏸';
-        audioWaves.style.opacity = '1';
+        setPlayerState(true, 'Es Tan Grande Este Amor');
       }).catch(function() {
-        audioToggle.textContent = '▶';
+        setPlayerState(false, 'Revisá musica.mp3 en GitHub');
       });
     } else {
       audio.pause();
-      audioToggle.textContent = '▶';
-      audioWaves.style.opacity = '0.3';
+      setPlayerState(false, 'Es Tan Grande Este Amor');
     }
   });
 
