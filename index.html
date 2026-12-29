@@ -467,7 +467,7 @@ body {
       <p class="welcome">Queremos que seas parte de nuestro gran día</p>
       <div class="date-script">Sábado 13 de marzo del 2027</div>
       <div class="wait">¡Los esperamos!</div>
-      
+      <div class="confirm">Confirmar asistencia</div>
     </div>
   </header>
 
@@ -696,8 +696,10 @@ body {
     playEnvelopeSound();
     gate.classList.add('opening');
 
+    // Mostramos el reproductor inmediatamente al abrir la invitación
+    setPlayerState(false, 'Cargando música...');
+
     // Disparo directo en el clic para respetar políticas de audio en móviles
-    audio.load();
     var playPromise = audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise.then(function() {
@@ -720,7 +722,6 @@ body {
 
   audioToggle.addEventListener('click', function() {
     if (audio.paused) {
-      audio.load();
       audio.play().then(function() {
         setPlayerState(true, 'Es Tan Grande Este Amor');
       }).catch(function() {
