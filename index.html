@@ -359,4 +359,387 @@ body {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 0.58em;
   vertical-align: middle;
-  display: inline-block
+  display: inline-block;
+  margin: 0 2px;
+  font-weight: 600;
+}
+.intro-gate.opening .envelope-seal { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
+.open-btn {
+  border: none;
+  background: var(--olive-dark);
+  color: #fffdf8;
+  padding: 16px 36px;
+  border-radius: 30px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(88, 101, 66, 0.3);
+  transition: all 0.3s ease;
+}
+.open-btn:hover { background: #465234; transform: translateY(-2px); }
+.intro-caption { font-family: 'Great Vibes', cursive; color: var(--olive-dark); font-size: 40px; margin: 0; }
+
+/* Reproductor flotante */
+.audio-player-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(38, 45, 27, 0.12);
+  backdrop-filter: blur(6px);
+}
+.audio-btn {
+  background: var(--olive-dark);
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.audio-btn:hover { background: #465234; }
+.audio-info { font-size: 14px; color: var(--olive-dark); letter-spacing: 0.5px; }
+.audio-waves { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
+.audio-waves span { width: 3px; background: var(--gold); animation: wave 1.2s infinite ease-in-out; }
+.audio-waves span:nth-child(2) { animation-delay: 0.2s; }
+.audio-waves span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wave {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+@media (max-width: 768px) {
+  .cards, .dress-models { grid-template-columns: 1fr; }
+  .nav { gap: 16px; overflow-x: auto; justify-content: flex-start; padding: 14px 16px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; font-size: 11px; }
+  .olive-left, .olive-right { width: 60px; opacity: 0.25; }
+}
+</style>
+</head>
+<body>
+<div class="olive-left"></div>
+<div class="olive-right"></div>
+
+<!-- Pantalla de inicio y sobre interactivo -->
+<div class="intro-gate" id="introGate">
+  <div class="intro-inner">
+    <p class="intro-caption">Una invitación especial para vos</p>
+    <div class="envelope" aria-label="Sobre verde oliva cerrado">
+      <div class="envelope-back"></div>
+      <div class="envelope-seal"><span>M</span><span class="seal-amp">&amp;</span><span>G</span></div>
+    </div>
+    <button class="open-btn" id="openInvitation" type="button">Abrir invitación</button>
+  </div>
+</div>
+
+<!-- Reproductor de audio flotante -->
+<div class="audio-player-float" id="audioFloat" style="display:none">
+  <button class="audio-btn" id="audioToggle" type="button" aria-label="Pausar o reproducir música">⏸</button>
+  <div style="display:flex;flex-direction:column">
+    <span class="audio-info">Es Tan Grande Este Amor</span>
+    <div class="audio-waves" id="audioWaves">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="app">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="monogram">M <span class="amp">&amp;</span> G</div>
+      <p class="welcome">Queremos que seas parte de nuestro gran día</p>
+      <div class="date-script">Sábado 13 de marzo del 2027</div>
+      <div class="wait">¡Los esperamos!</div>
+      <div class="confirm">Confirmar asistencia</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="#evento">El gran día</a>
+    <a href="#comida">Comida</a>
+    <a href="#dress">Dress code</a>
+    <a href="#playlist">Playlist</a>
+    <a href="#gracias">Gracias</a>
+  </nav>
+
+  <main>
+    <section class="section" id="evento">
+      <h2>El gran día</h2>
+      <p class="sub">Estos son los dos momentos y las ubicaciones para acompañarnos en este día tan especial.</p>
+      <div class="cards">
+        <div class="card">
+          <!-- Icono minimalista línea fina verde oliva: Iglesia con cruz -->
+          <svg class="card-icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 6v10M27 11h10"/>
+            <path d="M12 52h40M16 52V31l16-13 16 13v21"/>
+            <path d="M26 52V40a6 6 0 0 1 12 0v12"/>
+            <path d="M29 29a3 3 0 0 1 6 0v3h-6v-3z"/>
+          </svg>
+          <div class="label">18:00 hs · Ceremonia</div>
+          <h3>Iglesia Nuestra Señora del Tránsito</h3>
+          <p class="address">Nuestra Señora del Tránsito<br>Mendoza</p>
+          <a class="link" href="https://share.google/A1d9wXCtqVzZEQP7c" target="_blank" rel="noopener">Cómo llegar →</a>
+        </div>
+
+        <div class="card">
+          <!-- Icono minimalista línea fina verde oliva: Dos copas de vino brindando -->
+          <svg class="card-icon-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M19 14l-5 14a7 7 0 0 0 13 4l4-13-12-5z"/>
+            <path d="M20.5 34l-3.5 14M12 48h10"/>
+            <path d="M45 14l5 14a7 7 0 0 1-13 4l-4-13 12-5z"/>
+            <path d="M43.5 34l3.5 14M42 48h10"/>
+            <path d="M32 8v5M26 10l2 3M38 10l-2 3"/>
+          </svg>
+          <div class="label">19:00 hs · Celebración</div>
+          <h3>Salón Entre Olivos</h3>
+          <p class="address">Salón Entre Olivos<br>Mendoza</p>
+          <a class="link" href="https://share.google/A2DdG14J2O0Cc2oij" target="_blank" rel="noopener">Cómo llegar →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comida">
+      <h2>Menú especial</h2>
+      <p class="sub">Es muy importante para nosotros que te sientas cómodo y cuidado. Si vos o tu acompañante tienen alguna restricción alimentaria o menú especial, dejanos saberlo acá abajo.</p>
+      <!-- Icono minimalista línea fina verde oliva: Plato con cubiertos -->
+      <svg class="card-icon-svg" style="margin: -18px auto 30px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="14"/>
+        <circle cx="32" cy="32" r="9"/>
+        <path d="M10 18v12a3 3 0 0 0 6 0V18M13 18v28"/>
+        <path d="M51 18c-3 4-3 12 0 15v13M51 18v28"/>
+      </svg>
+      <form class="food-form" id="foodForm">
+        <label for="foodName">Nombre y apellido</label>
+        <input id="foodName" name="nombre" required autocomplete="name" placeholder="Tu nombre y apellido">
+
+        <label for="foodType">¿Adulto o niño?</label>
+        <select id="foodType" name="tipo" required>
+          <option value="">Elegí una opción</option>
+          <option value="Adulto">Adulto</option>
+          <option value="Niño">Niño</option>
+        </select>
+
+        <label for="foodRestriction">Restricción alimentaria o menú especial</label>
+        <textarea id="foodRestriction" name="restriccion" rows="4" placeholder="Contanos si necesitás un menú especial (opcional)"></textarea>
+
+        <button type="submit">Enviar por WhatsApp →</button>
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        <p style="font-size:15px;color:var(--muted);text-align:center;margin:10px 0 0">Se abrirá WhatsApp con tus datos para que puedas enviarlos directamente.</p>
+      </form>
+    </section>
+
+    <section class="section" id="dress">
+      <h2>Dress Code</h2>
+      <p class="sub">Elegante Sport · Un look elegante, refinado y cómodo para disfrutar a pleno.</p>
+
+      <div class="dress-models">
+        <div class="dress-model-card">
+          <!-- Subir este archivo a la misma carpeta que index.html respetando mayúsculas/minúsculas -->
+          <img
+            id="imgPagina"
+            src="Imagenpagina.jpeg"
+            alt="Ejemplo Dress Code - Elegante Sport"
+            loading="lazy"
+          >
+          <span>Elegante Sport</span>
+        </div>
+      </div>
+
+      <div class="color-restriction">
+        <h4>Colores reservados (Prohibidos para invitados)</h4>
+        <p style="color:var(--muted);margin-bottom:12px;font-size:17px">Por favor, evitá usar prendas de estos tonos:</p>
+        <div class="color-circles">
+          <div class="color-item">
+            <div class="circle olive"></div>
+            <span>Verde Oliva</span>
+          </div>
+          <div class="color-item">
+            <div class="circle grape"></div>
+            <span>Color Uva</span>
+          </div>
+          <div class="color-item">
+            <div class="circle white"></div>
+            <span>Blanco / Claros</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playlist">
+      <h2>Las canciones que no pueden faltar</h2>
+      <!-- Icono minimalista línea fina verde oliva: Personas bailando -->
+      <svg class="card-icon-svg" style="margin: 12px auto 28px; width: 64px; height: 64px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="22" cy="15" r="4"/>
+        <path d="M14 27l8-5 8 5"/>
+        <path d="M22 22v16l-6 14M22 38l7 10"/>
+        <circle cx="43" cy="14" r="4"/>
+        <path d="M35 23l8-2 8 6"/>
+        <path d="M43 21v15l-5 15M43 36l6 13"/>
+      </svg>
+      <div class="playlist">
+        <div style="font-family:'Great Vibes',cursive;font-size:46px;color:var(--olive)">♪ M &amp; G ♫</div>
+        <h3>Playlist del casamiento</h3>
+        <p class="address">Nuestra selección para bailar, cantar y festejar juntos toda la noche.</p>
+        <a class="spotify-btn" href="https://open.spotify.com/playlist/014uqS2THh6k0PlLUIA2MC?si=EOMzrFuGTFCXZE6Yj1HXYw&utm_source=copy-link&pi=dCFbYh-KQrK-C" target="_blank" rel="noopener">AGREGAR TEMAIKEN A LA LISTA →</a>
+      </div>
+    </section>
+
+    <section class="section" id="gracias">
+      <div class="thankyou">
+        <h2>Gracias por acompañarnos</h2>
+        <p><strong>Esta invitación es personal y está pensada con mucho amor para quienes nos acompañan en nuestro gran día.</strong></p>
+        <p>Gracias por ser parte, por celebrar con nosotros y por hacer que este momento sea inolvidable.</p>
+        <div class="wait">Con todo nuestro amor,<br>Mayra &amp; Gabi</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Con amor, Mayra &amp; Gabi · 13.03.2027 🤍
+  </footer>
+</div>
+
+<script>
+(function() {
+  var button = document.getElementById('openInvitation');
+  var gate = document.getElementById('introGate');
+  var audio = document.getElementById('bgMusic');
+  var floatPlayer = document.getElementById('audioFloat');
+  var audioToggle = document.getElementById('audioToggle');
+  var audioWaves = document.getElementById('audioWaves');
+  var feedback = document.getElementById('formFeedback');
+
+  audio.volume = 0.7;
+
+  // Fallback elegante SVG si Imagenpagina.jpeg todavía no está en la misma carpeta
+  var imgPagina = document.getElementById('imgPagina');
+  if (imgPagina) {
+    imgPagina.addEventListener('error', function() {
+      if (imgPagina.dataset.fallbackApplied) return;
+      imgPagina.dataset.fallbackApplied = '1';
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">' +
+        '<rect width="600" height="420" fill="#f5f2e6"/>' +
+        '<rect x="24" y="24" width="552" height="372" rx="12" fill="#fffdf8" stroke="#d9dccb" stroke-width="2"/>' +
+        '<text x="300" y="198" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" fill="#586542">Dress Code · Elegante Sport</text>' +
+        '<text x="300" y="240" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="18" fill="#6e6b62">Imagenpagina.jpeg</text>' +
+      '</svg>';
+      imgPagina.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    });
+  }
+
+  // Efecto de sonido de papel / sobre abriéndose con Web Audio API
+  function playEnvelopeSound() {
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var bufferSize = Math.floor(ctx.sampleRate * 0.55);
+      var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      var data = buffer.getChannelData(0);
+      for (var i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.18));
+      }
+      var noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(3200, ctx.currentTime + 0.25);
+      filter.Q.value = 1.2;
+
+      var gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.01, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    } catch (err) {
+      // Sin bloqueo si el navegador restringe AudioContext
+    }
+  }
+
+  button.addEventListener('click', function() {
+    playEnvelopeSound();
+    gate.classList.add('opening');
+
+    setTimeout(function() {
+      audio.play().then(function() {
+        floatPlayer.style.display = 'flex';
+        audioToggle.textContent = '⏸';
+        audioWaves.style.opacity = '1';
+      }).catch(function() {
+        floatPlayer.style.display = 'flex';
+        audioToggle.textContent = '▶';
+        audioWaves.style.opacity = '0.3';
+      });
+    }, 350);
+
+    setTimeout(function() {
+      gate.classList.add('is-open');
+      document.body.style.overflow = '';
+      setTimeout(function() {
+        if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+      }, 1000);
+    }, 800);
+  });
+
+  audioToggle.addEventListener('click', function() {
+    if (audio.paused) {
+      audio.play().then(function() {
+        audioToggle.textContent = '⏸';
+        audioWaves.style.opacity = '1';
+      }).catch(function() {
+        audioToggle.textContent = '▶';
+      });
+    } else {
+      audio.pause();
+      audioToggle.textContent = '▶';
+      audioWaves.style.opacity = '0.3';
+    }
+  });
+
+  document.getElementById('foodForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    var name = document.getElementById('foodName').value.trim();
+    var type = document.getElementById('foodType').value;
+    var restriction = document.getElementById('foodRestriction').value.trim() || 'Sin restricciones informadas';
+
+    if (!name || !type) {
+      feedback.textContent = 'Completá tu nombre y elegí si es adulto o niño.';
+      return;
+    }
+
+    var text = 'Menú especial - Casamiento Mayra & Gabi%0A' +
+               'Nombre y apellido: ' + encodeURIComponent(name) + '%0A' +
+               'Tipo: ' + encodeURIComponent(type) + '%0A' +
+               'Restricción alimentaria: ' + encodeURIComponent(restriction);
+    var url = 'https://wa.me/5492613265714?text=' + text;
+
+    feedback.textContent = 'Abriendo WhatsApp con tu confirmación...';
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>
+</body>
+</html>
